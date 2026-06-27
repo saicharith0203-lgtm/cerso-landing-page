@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerso — Digital Solutions for Growing Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0d1b2e;
+      --navy-mid:  #132338;
+      --navy-lite: #1a3050;
+      --accent:    #2563eb;
+      --accent-lt: #3b82f6;
+      --gold:      #f59e0b;
+      --white:     #f8fafc;
+      --gray-100:  #e2e8f0;
+      --gray-300:  #94a3b8;
+      --gray-500:  #64748b;
+      --text-dark: #0f172a;
+      --radius:    10px;
+      --transition: 0.28s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      background: rgba(13, 27, 46, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background var(--transition);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      transition: transform var(--transition);
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.02);
+    }
+
+    .nav-logo img {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-100); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 9px 20px; border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background var(--transition), transform var(--transition) !important, box-shadow var(--transition) !important;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-lt) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.3) !important;
+      color: #fff !important;
+    }
+
+    .nav-cta:active {
+      transform: translateY(0) !important;
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--navy);
+      padding: 24px 5%;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-direction: column; gap: 20px;
+      z-index: 99;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--gray-100); text-decoration: none;
+      font-size: 16px; font-weight: 500;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+
+    /* Blueprint-line signature element */
+    #hero::before {
+      content: '';
+      position: absolute; top: -10%; right: -5%;
+      width: 60%; height: 120%;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 28px,
+        rgba(37, 99, 235, 0.07) 28px, rgba(37, 99, 235, 0.07) 29px
+      );
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--white));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.35);
+      color: var(--accent-lt);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800; color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--gray-300);
+      max-width: 480px; margin-bottom: 36px; line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--navy);
+      padding: 14px 28px; border-radius: var(--radius);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 15px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245,158,11,0.4);
+      background: #f59e0b;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fff; padding: 14px 28px; border-radius: var(--radius);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 4px 16px rgba(255,255,255,0.1);
+    }
+
+    .btn-outline:active {
+      transform: scale(0.98);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 28px;
+      position: relative;
+    }
+
+    .hero-card-header {
+      display: flex; gap: 6px; margin-bottom: 20px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .code-block {
+      font-family: 'Courier New', monospace;
+      font-size: 13px; line-height: 2;
+    }
+
+    .c-gray { color: var(--gray-500); }
+    .c-blue { color: #7dd3fc; }
+    .c-green { color: #86efac; }
+    .c-yellow { color: #fde68a; }
+    .c-pink { color: #f9a8d4; }
+
+    .hero-badge {
+      position: absolute; bottom: -18px; right: 24px;
+      background: var(--accent); color: #fff;
+      padding: 10px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+    }
+
+    .hero-stats {
+      margin-top: 44px; display: flex; gap: 32px;
+    }
+
+    .stat { text-align: left; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800; color: #fff;
+    }
+    .stat-label { font-size: 12px; color: var(--gray-300); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1rem; color: var(--gray-500);
+      max-width: 560px; line-height: 1.75;
+    }
+
+    .section-header { margin-bottom: 56px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+
+    .about-img {
+      position: relative;
+    }
+
+    .about-block {
+      background: var(--navy);
+      border-radius: 16px; padding: 40px;
+      height: 340px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden; position: relative;
+    }
+
+    .about-block::before {
+      content: '</>';
+      position: absolute; top: 28px; right: 28px;
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem; font-weight: 800;
+      color: rgba(37, 99, 235, 0.18);
+      line-height: 1;
+    }
+
+    .about-block-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700; color: #fff;
+      line-height: 1.3;
+    }
+
+    .about-block-sub {
+      font-size: 14px; color: var(--gray-300); margin-top: 8px;
+    }
+
+    .about-accent-box {
+      position: absolute; bottom: -20px; left: -20px;
+      width: 80px; height: 80px;
+      background: var(--gold); border-radius: 12px;
+      opacity: 0.9;
+    }
+
+    .about-content { padding: 8px 0; }
+
+    .about-content p {
+      color: var(--gray-500); line-height: 1.8; margin-bottom: 20px;
+    }
+
+    .about-list {
+      list-style: none; display: flex; flex-direction: column; gap: 12px;
+      margin-top: 8px;
+    }
+
+    .about-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: var(--text-dark); font-weight: 500;
+    }
+
+    .about-list li::before {
+      content: '';
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.707 4.293a1 1 0 0 1 0 1.414l-7 7a1 1 0 0 1-1.414 0l-3-3a1 1 0 1 1 1.414-1.414L6 10.586l6.293-6.293a1 1 0 0 1 1.414 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-size: 11px;
+      background-position: center;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: #f1f5f9; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 14px; padding: 32px;
+      border: 1.5px solid var(--gray-100);
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(13,27,46,0.1);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(37,99,235,0.08);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14px; color: var(--gray-500); line-height: 1.7;
+    }
+
+    /* ── WHY CERSO ── */
+    #why { background: var(--navy); }
+
+    #why .section-title { color: #fff; }
+    #why .section-tag { color: var(--gold); }
+    #why .section-desc { color: var(--gray-300); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 32px 28px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .why-card:hover {
+      background: var(--navy-lite);
+      transform: translateY(-4px);
+    }
+
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: rgba(37,99,235,0.3); margin-bottom: 12px;
+    }
+
+    .why-card h3 {
+      font-size: 1.1rem; font-weight: 700;
+      color: #fff; margin-bottom: 10px;
+    }
+
+    .why-card p { font-size: 14px; color: var(--gray-300); line-height: 1.7; }
+
+    /* ── PROCESS ── */
+    #process { background: var(--white); }
+
+    .process-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0; position: relative;
+      margin-top: 16px;
+    }
+
+    .process-track::before {
+      content: '';
+      position: absolute; top: 36px; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--accent) 0, var(--accent) 8px, transparent 8px, transparent 16px);
+    }
+
+    .process-step {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 16px;
+      position: relative;
+    }
+
+    .step-circle {
+      width: 72px; height: 72px;
+      background: var(--navy); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 6px #f1f5f9;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .process-step:hover .step-circle {
+      background: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .process-step h3 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 8px;
+    }
+
+    .process-step p { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: #f1f5f9; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: #fff; border-radius: 14px; padding: 32px;
+      border: 1.5px solid var(--gray-100);
+      display: flex; flex-direction: column;
+      transition: box-shadow var(--transition);
+    }
+
+    .testi-card:hover { box-shadow: 0 8px 32px rgba(13,27,46,0.08); }
+
+    .testi-stars {
+      color: var(--gold); font-size: 16px; margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testi-quote {
+      font-size: 15px; color: var(--gray-500);
+      line-height: 1.75; flex: 1; margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 16px; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testi-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+    .testi-role { font-size: 12px; color: var(--gray-300); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--navy); margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      font-size: 15px; color: var(--gray-500);
+      line-height: 1.75; margin-bottom: 32px;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: var(--gray-500);
+    }
+
+    .contact-item-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(37,99,235,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+
+    .contact-form {
+      background: #fff;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 16px; padding: 40px;
+      box-shadow: 0 4px 24px rgba(13,27,46,0.05);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+
+    .form-group label {
+      font-size: 13px; font-weight: 600;
+      color: var(--navy); letter-spacing: 0.3px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--gray-100);
+      border-radius: 8px; padding: 11px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; color: var(--text-dark);
+      background: #fff;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      width: 100%;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--gray-300);
+    }
+
+    .form-group input:hover,
+    .form-group select:hover,
+    .form-group textarea:hover {
+      border-color: rgba(37,99,235,0.3);
+      background: rgba(37,99,235,0.02);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-top: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit:hover {
+      background: var(--accent-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-submit:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+    }
+
+    .form-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: var(--gray-300);
+      padding: 60px 5% 32px;
+    }
+
+    .footer-top {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand p {
+      font-size: 14px; line-height: 1.75; margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-social {
+      display: flex; gap: 10px; margin-top: 20px;
+    }
+
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 15px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.3);
+    }
+
+    .social-link:active {
+      transform: translateY(-1px);
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px; font-weight: 700;
+      color: #fff; margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      text-decoration: none; color: var(--gray-300);
+      font-size: 14px;
+      transition: color var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .process-track { grid-template-columns: 1fr 1fr; }
+      .process-track::before { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 70px 4%; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .process-track { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <img src="cerso logo.jpg" alt="Cerso Logo" style="height: 40px; object-fit: contain;">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#why" onclick="closeMobile()">Why Cerso</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+    <a href="#contact" onclick="closeMobile()">Get a Quote</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span></span> Web Development Agency</div>
+        <h1 class="hero-title">
+          We Build Digital<br/>
+          Solutions That<br/>
+          <em>Actually Work</em>
+        </h1>
+        <p class="hero-sub">
+          Cerso crafts clean, affordable websites, management systems, and digital tools — built specifically for small and growing businesses ready to level up online.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            🚀 Get a Free Quote
+          </a>
+          <a href="#services" class="btn-outline">
+            See Our Services
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">48h</div>
+            <div class="stat-label">First Draft Turnaround</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+          </div>
+          <div class="code-block">
+            <div><span class="c-gray">// cerso.js</span></div>
+            <div><span class="c-blue">const</span> <span class="c-green">project</span> = {</div>
+            <div>&nbsp;&nbsp;<span class="c-yellow">client</span>: <span class="c-pink">"Small Business"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="c-yellow">goal</span>: <span class="c-pink">"Grow Online"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="c-yellow">stack</span>: <span class="c-green">["Web", "Systems"]</span>,</div>
+            <div>&nbsp;&nbsp;<span class="c-yellow">budget</span>: <span class="c-green">affordable</span>,</div>
+            <div>};</div>
+            <div>&nbsp;</div>
+            <div><span class="c-blue">async function</span> <span class="c-green">build</span>(project) {</div>
+            <div>&nbsp;&nbsp;<span class="c-blue">return</span> <span class="c-blue">await</span> cerso.<span class="c-green">deliver</span>(project);</div>
+            <div>}</div>
+          </div>
+          <div class="hero-badge">✓ Project Launched</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <div class="about-block">
+            <div class="about-block-text">Building the web<br/>one business<br/>at a time.</div>
+            <div class="about-block-sub">thecerso@gmail.com</div>
+          </div>
+          <div class="about-accent-box"></div>
+        </div>
+        <div class="about-content reveal">
+          <div class="section-tag">About Cerso</div>
+          <h2 class="section-title">Your Digital Partner from Day One</h2>
+          <p>
+            Cerso is a web development company built on one core belief: every small business deserves a powerful online presence — without enterprise-level pricing or complexity.
+          </p>
+          <p>
+            We work directly with entrepreneurs, startups, and growing teams to design and build digital solutions that are clean, functional, and built to scale.
+          </p>
+          <ul class="about-list">
+            <li>Websites that convert visitors into customers</li>
+            <li>Management systems that streamline operations</li>
+            <li>Digital tools tailored to your unique workflow</li>
+            <li>Ongoing support and partnership after launch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">What We Build</div>
+        <h2 class="section-title">Services Designed for Growth</h2>
+        <p class="section-desc">From your first website to a fully custom business system — we've got the full stack covered.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Fast, responsive, and beautifully crafted websites that look great on every device and drive real business results.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">⚙️</div>
+          <h3>Management Systems</h3>
+          <p>Custom dashboards, inventory tools, booking platforms, and admin panels built around how your business actually runs.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📣</div>
+          <h3>Digital Presence</h3>
+          <p>Establish your brand online — from domain setup and SEO foundations to social-ready design and landing pages.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔧</div>
+          <h3>Custom Solutions</h3>
+          <p>Have a specific problem? We build bespoke digital tools, integrations, and workflows tailored to your exact needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CERSO -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">The Cerso Difference</h2>
+        <p class="section-desc">We're not a large agency with high overhead. We're a focused team that cares deeply about the success of every client we work with.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-num">01</div>
+          <h3>Affordable Solutions</h3>
+          <p>Premium quality at prices that make sense for small businesses — no surprise invoices, no inflated agency fees.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">02</div>
+          <h3>Fast Delivery</h3>
+          <p>We respect your time. First drafts within 48 hours, full projects delivered on schedule — every time.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">03</div>
+          <h3>Clean & Modern Design</h3>
+          <p>Every pixel is intentional. We build sites that look sharp, feel intuitive, and represent your brand professionally.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">04</div>
+          <h3>Tailored for Small Business</h3>
+          <p>We understand tight budgets and big ambitions. Our solutions are scaled to fit where you are — and where you're going.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-inner">
+      <div class="section-header reveal" style="text-align:center;">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">Our 4-Step Process</h2>
+        <p class="section-desc" style="margin:0 auto;">Simple, transparent, and collaborative — from the first message to your launch day.</p>
+      </div>
+      <div class="process-track">
+        <div class="process-step reveal">
+          <div class="step-circle">💬</div>
+          <h3>Discuss</h3>
+          <p>We start by listening — understanding your goals, audience, and the problem you want to solve.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-circle">🎨</div>
+          <h3>Design</h3>
+          <p>We create wireframes and visual mockups for your review — so you see exactly what you're getting.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-circle">💻</div>
+          <h3>Develop</h3>
+          <p>Clean, efficient code built with modern tools — optimised for speed, SEO, and mobile devices.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-circle">🚀</div>
+          <h3>Deliver</h3>
+          <p>We launch your project, hand over the keys, and remain on hand for support as you grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">Client Reviews</div>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-desc">Real words from real businesses we've had the pleasure of working with.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Cerso completely transformed our online presence. The new website is clean, fast, and our enquiries have gone up significantly. They delivered ahead of schedule and were a pleasure to work with throughout."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AM</div>
+            <div>
+              <div class="testi-name">Ayesha M.</div>
+              <div class="testi-role">Owner, Bloom Boutique</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The management system Cerso built for us saves us hours every week. It's exactly what we needed — custom-built, easy to use, and incredibly affordable. I'd recommend them to any small business owner."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">JR</div>
+            <div>
+              <div class="testi-name">James R.</div>
+              <div class="testi-role">Director, QuickServ Logistics</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I was nervous about having a website built for the first time, but Cerso made it completely stress-free. They listened, explained everything clearly, and delivered something I'm truly proud to share."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">TP</div>
+            <div>
+              <div class="testi-name">Tara P.</div>
+              <div class="testi-role">Founder, Studio Petal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="section-tag">Get in Touch</div>
+          <h2>Let's Build Something Great Together</h2>
+          <p>Tell us about your project and we'll get back to you within 24 hours with a free, no-obligation quote tailored to your needs.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              thecerso@gmail.com
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🌐</div>
+              cerso.netlify.app
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">⏱️</div>
+              Response within 24 hours
+            </div>
+          </div>
+        </div>
+        <form id="contactForm" class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="business">Business Name</label>
+            <input type="text" id="business" name="business" placeholder="Your Business Ltd." required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>Web Development</option>
+              <option>Management System</option>
+              <option>Digital Presence</option>
+              <option>Custom Solution</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us More (Optional)</label>
+            <textarea id="message" name="message" placeholder="A brief description of your project, goals, or timeline…"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            Send My Request →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <img src="cerso logo.jpg" alt="Cerso Logo" style="height: 40px; object-fit: contain;">
+        </a>
+        <p>Clean, affordable, and functional digital solutions for small and growing businesses.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+          <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="mailto:thecerso@gmail.com" class="social-link" aria-label="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Management Systems</a></li>
+          <li><a href="#services">Digital Presence</a></li>
+          <li><a href="#services">Custom Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Cerso</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="mailto:thecerso@gmail.com">Email Us</a></li>
+          <li><a href="http://cerso.netlify.app" target="_blank" rel="noopener">Visit Live Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cerso. All rights reserved.</span>
+      <span>Built with ❤️ for small businesses.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    hamburger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Form submit with email integration
+    function handleSubmit(e) {
+      e.preventDefault();
+      
+      const form = document.getElementById('contactForm');
+      const btn = document.getElementById('submitBtn');
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const business = document.getElementById('business').value;
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value;
+
+      // Validate form
+      if (!name || !email || !business || !service) {
+        alert('Please fill in all required fields');
+        return;
+      }
+
+      // Show success state
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#16a34a';
+      btn.disabled = true;
+
+      // Prepare email data
+      const emailBody = `
+        Name: ${name}
+        Email: ${email}
+        Business: ${business}
+        Service: ${service}
+        Message: ${message}
+      `;
+
+      // Send email via mailto (opens user's email client)
+      const subject = `New Project Inquiry from ${business}`;
+      const mailtoLink = `mailto:thecerso@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+      
+      // Alternative: Use fetch to a backend service
+      // For now, we'll use a simple approach
+      
+      setTimeout(() => {
+        // Reset form
+        form.reset();
+        btn.textContent = 'Send My Request →';
+        btn.style.background = '';
+        btn.disabled = false;
+        
+        // Show confirmation
+        alert(`Thank you, ${name}! We'll get back to you within 24 hours at ${email}`);
+        
+        // Optional: Open email client
+        window.location.href = mailtoLink;
+      }, 800);
+    }
+
+    // CTA Button click handlers
+    document.addEventListener('DOMContentLoaded', () => {
+      // Make all CTA buttons functional
+      const ctaButtons = document.querySelectorAll('.btn-primary, .nav-cta');
+      ctaButtons.forEach(btn => {
+        if (btn.getAttribute('href') === '#contact') {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      });
+
+      // Social links
+      const socialLinks = document.querySelectorAll('.social-link');
+      socialLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href !== '#') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open(href, '_blank');
+          });
+        }
+      });
+    });
+
+    // Smooth nav background
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.background =
+        window.scrollY > 40 ? 'rgba(13,27,46,0.98)' : 'rgba(13,27,46,0.92)';
+    });
+
+    // Add click ripple effect on buttons
+    document.addEventListener('click', function(e) {
+      const button = e.target.closest('button, a.btn-primary, a.btn-outline, .btn-primary, .btn-outline');
+      if (!button) return;
+      
+      const ripple = document.createElement('span');
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+      
+      ripple.style.cssText = `
+        position: absolute; width: ${size}px; height: ${size}px;
+        background: rgba(255,255,255,0.5); border-radius: 50%;
+        left: ${x}px; top: ${y}px;
+        animation: ripple-effect 0.6s ease-out;
+        pointer-events: none;
+      `;
+      
+      button.style.position = 'relative';
+      button.style.overflow = 'hidden';
+      button.appendChild(ripple);
+      
+      setTimeout(() => ripple.remove(), 600);
+    });
+  </script>
+
+  <style>
+    @keyframes ripple-effect {
+      from {
+        opacity: 1;
+        transform: scale(0);
+      }
+      to {
+        opacity: 0;
+        transform: scale(1);
+      }
+    }
+  </style>
+</body>
+</html>
